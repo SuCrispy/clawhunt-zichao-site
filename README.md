@@ -1,6 +1,6 @@
 # 字潮 ZICHAO 2027 · 官网首页设计稿复刻题包
 
-> **ClawHunt B1 Visual Coding 数据采集 · 参考设计复刻 · 设计稿像素级复刻（困难）**
+> **ClawHunt B1 Visual Coding 数据采集 · 参考设计复刻 · 设计稿像素级复刻（中等）**
 > 一单一道题：原始需求（R1→R2） + 输入素材（桌面/移动设计稿 + 4 张海报 + 数据 + 设计规范） + 参考成品（零依赖 HTML/CSS/JS + 交互） + 可判定 rubric + 自动检查与证据 + 来源授权。
 
 - 仓库：<https://github.com/SuCrispy/clawhunt-zichao-site>
