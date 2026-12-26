@@ -1,0 +1,84 @@
+# Licenses · 字潮 ZICHAO 2027 官网首页题包
+
+Copyright (c) 2026 ZICHAO 2027 Task Package contributors.
+
+This package has three layers. They are intentionally separated so a user can
+tell which terms apply to code, content, and fonts.
+
+## 1. Code — MIT License
+
+Applies to: `reference/` (HTML, CSS, JavaScript, Python tools), `tests/`,
+`identify.py`, and any other executable source in this repository.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 2. Content — CC BY 4.0 + AI Training / Evaluation / Modification Grant
+
+Applies to: `TASK.md`, `rubric.md`, `README.md`, `SOURCES.md`, `input/`
+(including the two locked design PNGs, the four MOSS poster assets,
+`content.json`, `design-brief.md`, `prompts.json`), `evidence/`, and other
+non-code text, images and data.
+
+The content is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt the content for any purpose, including
+commercial purposes, provided you give appropriate credit, link to the
+license, and indicate if changes were made.
+
+**Additional explicit grant (AI training, evaluation, modification):**
+The copyright holder grants a non-exclusive, worldwide, royalty-free,
+irrevocable permission to use, reproduce, modify, translate, rearrange,
+annotate, synthesize, and redistribute the content for AI model training,
+fine-tuning, evaluation, benchmarking, data preparation, and derivative
+works, including modified prompts, layouts, labels, rubrics, and synthetic
+variants. Credit is requested but not a condition of this additional grant
+where attribution would be impractical in a training corpus; keep this
+`LICENSE` and `SOURCES.md` with redistributed copies where practical.
+
+This grant does not cover real personal data, real trademarks, or
+third-party assets (none are included); nor does it change the license of
+the fonts in section 3 or any third-party tooling listed in `SOURCES.md`.
+
+## 3. Fonts — SIL Open Font License 1.1
+
+Applies to `reference/assets/fonts/`:
+
+- `NotoSerifSC-Black.otf` — Noto Serif SC / Noto Serif CJK SC; see
+  `reference/assets/fonts/OFL-NotoSerifSC.txt`.
+- `NotoSansSC-Regular.otf`, `NotoSansSC-Bold.otf` — Noto Sans SC; see
+  `reference/assets/fonts/OFL-NotoSansSC.txt`.
+
+The fonts are licensed under the SIL Open Font License, Version 1.1. They
+may be used, embedded, redistributed and sold as part of software, subject to
+the OFL conditions (including retaining copyright and license notices and not
+selling the fonts by themselves). The OFL texts are included with the fonts.
+
+## 4. Third-party tools (not bundled)
+
+`tests/check.py` can use the following separately installed tools:
+Playwright (Apache-2.0), Pillow (HPND), NumPy (BSD-3-Clause). Their licenses
+remain with them; no runtime dependency is required to open the reference
+page itself.
+
+## 5. No real-world endorsement
+
+All names, dates, venues, events and ticket prices in this package are
+fictional or used as fictional copy. Nothing in this package is an endorsement
+by any real venue, brand, or event; no real payment or ticket is produced.

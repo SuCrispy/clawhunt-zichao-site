@@ -1,0 +1,96 @@
+PASS	static.required_files	missing=[]
+PASS	static.content_json_sync	reference/src/content.js matches input/content.json
+PASS	static.reference_desktop	(1440, 2956)
+PASS	static.reference_mobile	(390, 5629)
+PASS	static.reference_not_in_impl	no full-page design image in implementation
+PASS	a11y.focus_visible_css	focus-visible
+PASS	a11y.reduced_motion_css	reduced motion
+PASS	a11y.skip_link	skip link
+PASS	a11y.dialog_semantics	dialog + label
+PASS	a11y.form_roles	alert + status
+PASS	sources.prompts	poster prompts.json
+PASS	render.desktop.viewport	(1440, 2956)
+PASS	render.desktop.matches_reference_height	actual=(1440, 2956) ref=(1440, 2956)
+PASS	render.desktop.no_horizontal_overflow	{'w': 1440, 'h': 2956, 'iw': 1440, 'ih': 900}
+PASS	metric.desktop.mae	0.000 <= 3
+PASS	metric.desktop.ssim	1.00000 >= 0.985
+PASS	metric.desktop.grid_mae	0.000 <= 3
+PASS	text.desktop.title	字潮 ZICHAO 2027 · 城市字体艺术周
+PASS	text.desktop.lang	zh-CN
+PASS	text.desktop.hero_title	字潮
+PASS	text.desktop.h2s	['日程', '预约', '字潮', '预约 · 字潮 2027']
+PASS	text.desktop.nav	['主视觉', '日程', '票务', '关于']
+PASS	text.desktop.program_dates	['2027.03.12—03.21', '2027.03.19 19:30', '2027.03.15—03.18', '2027.03.20 14:00']
+PASS	text.desktop.program_cards	4
+PASS	text.desktop.poster_cards	4
+PASS	text.desktop.tickets	['三日通票 ¥120 3.12—3.21 全周期 选择 三日通票', '夜场票 ¥60 3.19 19:30 选择 夜场票', '工作坊单日 ¥80 3.15—3.18 任选一日 选择 工作坊单日', '论坛票 ¥50 3.20 14:00 选择 论坛票']
+PASS	text.desktop.hero_dates	2027.03.12—03.21
+PASS	text.desktop.hero_venue	上海
+PASS	text.desktop.dialog_title	预约 · 字潮 2027
+PASS	text.desktop.filters	['全部', '主视觉', '夜场', '工作坊', '论坛']
+PASS	text.desktop.sections	['hero', 'program', 'tickets', 'about']
+PASS	text.desktop.footer	字字潮 ZICHAO 2027所有品牌、活动、人物与数据均为虚构。 城市字体艺术周 · 上海·西岸艺术中心 虚构活动 · 仅作设计参考
+PASS	layout.desktop.header	[0, 0, 1440, 85]
+PASS	layout.desktop.hero_title	[70, 162, 673, 261]
+PASS	layout.desktop.posters	[783, 119, 577, 830]
+PASS	layout.desktop.program	[0, 1038, 1440, 849]
+PASS	layout.desktop.tickets	[0, 1887, 1440, 544]
+PASS	color.desktop.paper_pixels	paper background
+PASS	render.mobile.viewport	(390, 5629)
+PASS	render.mobile.matches_reference_height	actual=(390, 5629) ref=(390, 5629)
+PASS	render.mobile.no_horizontal_overflow	{'w': 390, 'h': 5629, 'iw': 390, 'ih': 844}
+PASS	metric.mobile.mae	0.000 <= 3
+PASS	metric.mobile.ssim	1.00000 >= 0.985
+PASS	metric.mobile.grid_mae	0.000 <= 3
+PASS	text.mobile.title	字潮 ZICHAO 2027 · 城市字体艺术周
+PASS	text.mobile.lang	zh-CN
+PASS	text.mobile.hero_title	字潮
+PASS	text.mobile.h2s	['日程', '预约', '字潮', '预约 · 字潮 2027']
+PASS	text.mobile.nav	['主视觉', '日程', '票务', '关于']
+PASS	text.mobile.program_dates	['2027.03.12—03.21', '2027.03.19 19:30', '2027.03.15—03.18', '2027.03.20 14:00']
+PASS	text.mobile.program_cards	4
+PASS	text.mobile.poster_cards	4
+PASS	text.mobile.tickets	['三日通票 ¥120 3.12—3.21 全周期 选择 三日通票', '夜场票 ¥60 3.19 19:30 选择 夜场票', '工作坊单日 ¥80 3.15—3.18 任选一日 选择 工作坊单日', '论坛票 ¥50 3.20 14:00 选择 论坛票']
+PASS	text.mobile.hero_dates	2027.03.12—03.21
+PASS	text.mobile.hero_venue	上海
+PASS	text.mobile.dialog_title	预约 · 字潮 2027
+PASS	text.mobile.filters	['全部', '主视觉', '夜场', '工作坊', '论坛']
+PASS	text.mobile.sections	['hero', 'program', 'tickets', 'about']
+PASS	text.mobile.footer	字字潮 ZICHAO 2027所有品牌、活动、人物与数据均为虚构。 城市字体艺术周 · 上海·西岸艺术中心 虚构活动 · 仅作设计参考
+PASS	layout.mobile.header	[0, 0, 390, 69]
+PASS	layout.mobile.hero_title	[14, 132, 356, 144]
+PASS	layout.mobile.program	[0, 1167, 390, 2661]
+PASS	layout.mobile.tickets	[0, 3828, 390, 1088]
+PASS	mobile.menu_button_visible	menu button
+PASS	mobile.desktop_nav_hidden	desktop nav hidden
+PASS	mobile.program_one_column	program cards single column
+PASS	mobile.ticket_one_column	ticket cards single column
+PASS	color.mobile.paper_pixels	paper background
+PASS	filter.night_visible	1 visible
+PASS	filter.night_pressed	aria-pressed
+PASS	filter.main_visible	1
+PASS	filter.workshop_visible	1
+PASS	filter.forum_visible	1
+PASS	filter.all_visible	4 visible
+PASS	dialog.opens_top	open
+PASS	dialog.default_ticket	default pass
+PASS	dialog.close_button	closed
+PASS	dialog.preselect_from_card	night
+PASS	dialog.required_error	error shown
+PASS	dialog.success_visible	{'visible': True, 'title': '预约成功 · 编号 ZC-2027-1011', 'text': '林同学 · 夜场票 · ¥60 · 3.19 19:30'}
+PASS	dialog.success_number	预约成功 · 编号 ZC-2027-1011
+PASS	dialog.success_content	林同学 · 夜场票 · ¥60 · 3.19 19:30
+PASS	dialog.done_closes	closed
+PASS	dialog.hero_opens	open
+PASS	dialog.escape_closes	closed
+PASS	keyboard.focus_visible_defined	css
+PASS	mobile.menu_initially_closed	hidden
+PASS	mobile.menu_opens	open
+PASS	mobile.menu_closes_on_link	closed
+PASS	mobile.menu_escape_closes	closed
+PASS	console.no_errors	[]
+PASS	network.no_external_requests	[]
+PASS	sources.training_eval_modify	SOURCES.md
+PASS	license.file	LICENSE exists
+PASS	rubric.sections	rubric V/F/Q/S
+PASS	identify.fingerprint	7f1e19366910a2ab…

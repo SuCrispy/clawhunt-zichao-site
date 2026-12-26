@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字潮 ZICHAO 2027 · 城市字体艺术周</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header" id="siteHeader" data-role="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#hero" aria-label="字潮 ZICHAO 2027 首页">
+        <span class="logo-mark" aria-hidden="true">字</span>
+        <span class="logo-copy"><strong data-bind="event.name">字潮</strong><small data-bind="event.latin">ZICHAO 2027</small></span>
+      </a>
+      <nav class="desktop-nav" id="desktopNav" aria-label="主导航"></nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-small" id="openTicketsTop">购票</button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">菜单</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动导航" hidden></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" data-role="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-bind="hero.eyebrow">城市字体艺术周 · 2027</p>
+          <h1 class="hero-title" id="heroTitle" data-role="hero-title" aria-label="字潮">
+            <span class="hero-zi" data-bind="event.name.0">字</span><span class="hero-chao" data-bind="event.name.1">潮</span>
+          </h1>
+          <p class="hero-sub" data-bind="event.subtitle">城市字体艺术周</p>
+          <div class="hero-meta">
+            <span class="pill pill-red" data-role="hero-dates" data-bind="event.dates">2027.03.12—03.21</span>
+            <span class="pill" data-role="hero-venue" data-bind="event.city">上海</span>
+            <span class="pill" data-bind="event.site">西岸艺术中心</span>
+          </div>
+          <p class="hero-note" data-bind="hero.note">七天 · 四张海报 · 一座城市的字形现场</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#program" data-bind="hero.primaryCta">查看日程</a>
+            <button type="button" class="btn btn-ghost" id="openTicketsHero" data-bind="hero.secondaryCta">预约购票</button>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>DATES</dt><dd data-bind="event.dates">2027.03.12—03.21</dd></div>
+            <div><dt>VENUE</dt><dd data-bind="event.siteEn">SHANGHAI · WEST BUND</dd></div>
+            <div><dt>EDITION</dt><dd data-bind="event.year">2027</dd></div>
+          </dl>
+        </div>
+        <div class="hero-posters" id="heroPosters" aria-label="主视觉海报" data-role="hero-posters"></div>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+    </section>
+
+    <section class="program" id="program" data-role="program" aria-labelledby="programTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-bind="program.eyebrow">PROGRAM / 2027</p>
+            <h2 id="programTitle" data-bind="program.title">日程</h2>
+          </div>
+          <div class="filters" id="programFilters" role="group" aria-label="按主题筛选日程"></div>
+        </div>
+        <div class="program-grid" id="programGrid" data-role="program-grid"></div>
+        <p class="program-empty" id="programEmpty" hidden>没有匹配的日程。</p>
+      </div>
+    </section>
+
+    <section class="tickets" id="tickets" data-role="tickets" aria-labelledby="ticketsTitle">
+      <div class="wrap tickets-grid">
+        <div class="tickets-copy">
+          <p class="eyebrow" data-bind="tickets.eyebrow">RESERVE / 2027</p>
+          <h2 id="ticketsTitle" data-bind="tickets.title">预约</h2>
+          <p class="tickets-note" data-bind="tickets.note">选择一个票种，填写称呼即可获得预约编号；本站为虚构活动，不产生真实付款。</p>
+          <p class="tickets-hint">点击任一票种的「选择」按钮，或使用顶部「购票」。</p>
+        </div>
+        <div class="ticket-grid" id="ticketGrid"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about" data-role="about" aria-labelledby="aboutTitle">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">ABOUT / 2027</p>
+          <h2 id="aboutTitle" data-bind="event.name">字潮</h2>
+          <p class="about-lead" data-bind="event.tagline">字体即城市 · 笔画即街道</p>
+          <p class="about-text">字潮 ZICHAO 2027 城市字体艺术周是一场虚构的城市字体活动：四张 4:5 海报、七天日程、一场夜场、四天工作坊与一场论坛。页面用字形、网格与留白，把「字」放回街道尺度。</p>
+        </div>
+        <dl class="about-meta">
+          <div><dt>日期</dt><dd data-bind="event.dates">2027.03.12—03.21</dd></div>
+          <div><dt>地点</dt><dd data-bind="event.site">西岸艺术中心</dd></div>
+          <div><dt>主题</dt><dd>字体 × 城市 × 公共空间</dd></div>
+          <div><dt>海报</dt><dd>主视觉 / 夜场 / 工作坊 / 论坛</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-role="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><span class="logo-mark" aria-hidden="true">字</span><span><strong data-bind="footer.left">字潮 ZICHAO 2027</strong><small data-bind="footer.note">所有品牌、活动、人物与数据均为虚构。</small></span></div>
+      <p data-bind="footer.center">城市字体艺术周 · 上海·西岸艺术中心</p>
+      <p data-bind="footer.right">虚构活动 · 仅作设计参考</p>
+    </div>
+  </footer>
+
+  <dialog class="ticket-dialog" id="ticketDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" id="ticketForm" novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">RESERVE / 2027</p>
+          <h2 id="dialogTitle" data-bind="tickets.dialogTitle">预约 · 字潮 2027</h2>
+        </div>
+        <button type="button" class="icon-btn" id="dialogClose" aria-label="关闭预约对话框">×</button>
+      </div>
+      <fieldset class="tier-fieldset">
+        <legend>票种</legend>
+        <div class="tier-options" id="dialogTiers"></div>
+      </fieldset>
+      <label class="field-label" for="guestName">称呼</label>
+      <input class="field-input" id="guestName" name="guestName" type="text" maxlength="24" autocomplete="name" placeholder="例如：林同学" required>
+      <p class="field-error" id="guestNameError" role="alert" hidden>请填写称呼（1–24 个字符）。</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="dialogCancel">取消</button>
+        <button type="submit" class="btn btn-primary" data-bind="tickets.confirmLabel">确认预约</button>
+      </div>
+      <div class="dialog-result" id="dialogResult" role="status" aria-live="polite" hidden>
+        <strong id="dialogResultTitle">预约成功</strong>
+        <p id="dialogResultText"></p>
+        <div class="dialog-actions"><button type="button" class="btn btn-primary" id="dialogDone">完成</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="src/content.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

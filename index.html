@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字潮 ZICHAO 2027 · 官网首页设计稿复刻题包</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b1713; color: #f3f0e5; font-family: "Noto Sans SC", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 46px 24px 64px; }
+    .eyebrow { color: #ff8a3d; letter-spacing: .14em; font-size: 12px; font-weight: 700; }
+    h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.05; margin: 12px 0 8px; letter-spacing: -.02em; }
+    h1 small { display: block; font-family: "Noto Serif SC", "SimSun", serif; font-weight: 900; font-size: 18px; color: #f3f0e5; margin-top: 14px; letter-spacing: .02em; }
+    .lead { color: #c9c5bb; max-width: 800px; margin: 18px 0 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid #3b4a43; background: #121e1a; color: #f3f0e5; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
+    .btn.primary { background: #f3f0e5; color: #0a0a0a; border-color: #f3f0e5; font-weight: 700; }
+    .btn:hover { border-color: #ff8a3d; }
+    .card { border: 1px solid #263a33; border-radius: 14px; background: #101b17; padding: 18px; margin: 18px 0; }
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .tile { display: block; text-decoration: none; color: inherit; border: 1px solid #263a33; border-radius: 10px; padding: 14px; background: #0c1612; }
+    .tile:hover { border-color: #ff8a3d; }
+    .tile b { display: block; margin-bottom: 4px; color: #f3f0e5; }
+    .tile span { color: #8f938c; font-size: 13px; }
+    img.shot { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263a33; }
+    .meta { color: #8f938c; font-size: 13px; margin-top: 10px; }
+    code { background: #1b2a24; padding: 2px 6px; border-radius: 4px; color: #f2d7c8; font-size: .92em; }
+    a { color: #ffb7a4; }
+    footer { color: #78827b; font-size: 12px; margin-top: 38px; border-top: 1px solid #263a33; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">ClawHunt B1 Visual Coding · 参考设计复刻 · 设计稿像素级复刻（困难）</div>
+    <h1>字潮 ZICHAO 2027<small>城市字体艺术周 · 官网首页「设计稿 → 代码」题包</small></h1>
+    <p class="lead">
+      一单一道题：桌面 1440 / 移动 390 两张锁定设计稿是输入素材，零依赖 HTML/CSS/原生 JS 的官网首页是参考成品；
+      配齐 R1→R2 原始需求、设计规范、可判定 rubric、96 项自动检查证据与 AI 训练/评测/改写授权。
+      所有品牌、活动、人物、票务与数据均为虚构。
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="reference/index.html">打开参考实现（实时预览）</a>
+      <a class="btn" href="input/reference/desktop.png">桌面设计稿</a>
+      <a class="btn" href="input/reference/mobile.png">移动设计稿</a>
+      <a class="btn" href="https://github.com/SuCrispy/clawhunt-zichao-site">GitHub 仓库</a>
+    </div>
+
+    <div class="card">
+      <h2>设计稿 / 参考实现</h2>
+      <img class="shot" src="evidence/contact-sheet.png" alt="桌面与移动整页设计稿并排">
+      <p class="meta">1440×2956 / 390×5629 · 参考实现截图（evidence/screenshots/）</p>
+    </div>
+
+    <div class="card">
+      <h2>题包入口</h2>
+      <div class="grid">
+        <a class="tile" href="reference/index.html"><b>参考实现</b><span>首屏 · 日程筛选 · 预约弹窗 · 移动菜单</span></a>
+        <a class="tile" href="evidence/checks.txt"><b>自动检查</b><span>evidence/checks.txt · 96/96 通过</span></a>
+        <a class="tile" href="evidence/metrics.json"><b>量化指标</b><span>MAE / SSIM / 网格误差 / 截图尺寸</span></a>
+        <a class="tile" href="input/reference/desktop.png"><b>桌面设计稿</b><span>1440 × 2956 整页</span></a>
+        <a class="tile" href="input/reference/mobile.png"><b>移动设计稿</b><span>390 × 5629 整页</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/TASK.md"><b>原始需求</b><span>R1 首屏 → R2 整页/移动/交互</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/rubric.md"><b>验收 rubric</b><span>V/F/Q/S · 逐项是/否 + 测试名</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/SOURCES.md"><b>来源与授权</b><span>MOSS / 字体 / 代码 / 训练评测改写</span></a>
+        <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/input/design-brief.md"><b>设计规范</b><span>版式、颜色、断点、交互、像素验收</span></a>
+      </div>
+      <p class="meta">本地运行：打开 <code>reference/index.html</code>，或 <code>python -m http.server</code> 后访问 <code>/reference/index.html</code>。</p>
+    </div>
+
+    <div class="card">
+      <h2>实测</h2>
+      <p class="meta">
+        桌面/移动整页截图与设计稿：MAE 0.0 / SSIM 1.0 / 16×20 网格 MAE 0.0；自动检查 96/96 通过；
+        日程筛选、预约弹窗、移动菜单均有交互测试。详见 <a href="evidence/checks.txt">checks.txt</a> 与 <a href="evidence/metrics.json">metrics.json</a>。
+      </p>
+    </div>
+
+    <footer>
+      字潮 ZICHAO 2027 · 虚构活动 · 四张海报由本机 MOSS-Image 合成 · 字体 Noto Serif SC / Noto Sans SC（SIL OFL 1.1）<br>
+      代码 MIT；题面/设计稿/数据 CC BY 4.0 + AI 训练/评测/改写授权 · 详见 LICENSE 与 SOURCES.md
+    </footer>
+  </main>
+</body>
+</html>
