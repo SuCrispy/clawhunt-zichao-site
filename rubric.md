@@ -1,4 +1,4 @@
-# 验收 rubric · 字潮 ZICHAO 2027 官网首页（设计稿像素级复刻 · 困难）
+# 验收 rubric · 字潮 ZICHAO 2027 官网首页（设计稿像素级复刻 · 中等）
 
 > 判定方式：每项为「是 / 否」；**全部为「是」才通过**。  
 > 自动检查：`python tests/check.py`（≥ 65 项）；证据：`evidence/checks.txt`、`metrics.json`、`screenshots/`、`diff-*.png`。  
