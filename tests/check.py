@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "input" / "reference"
 SCREENSHOTS = ROOT / "evidence" / "screenshots"
 EVIDENCE = ROOT / "evidence"
-VIEWPORTS = [("desktop", 1440, 900), ("mobile", 390, 844)]
+VIEWPORTS = [("desktop", 1440, 900), ("tablet", 768, 1024), ("mobile", 390, 844)]
 BROWSER_CHANNELS = ["msedge", "chrome"]
 RESULTS = []
 
@@ -125,7 +125,7 @@ def main() -> int:
     required = [
         "TASK.md", "rubric.md", "SOURCES.md", "LICENSE", "identify.py", "README.md",
         "input/content.json", "input/design-brief.md", "input/README.md",
-        "input/reference/desktop.png", "input/reference/mobile.png",
+        "input/reference/desktop.png", "input/reference/tablet.png", "input/reference/mobile.png",
         "input/assets/posters/poster-main.png", "input/assets/posters/poster-night.png",
         "input/assets/posters/poster-workshop.png", "input/assets/posters/poster-forum.png",
         "input/assets/posters/prompts.json",
@@ -144,7 +144,7 @@ def main() -> int:
     primary = (ROOT / "reference" / "index.html").read_text(encoding="utf-8")
     app_js = (ROOT / "reference" / "src" / "app.js").read_text(encoding="utf-8")
     styles = (ROOT / "reference" / "src" / "styles.css").read_text(encoding="utf-8")
-    check("static.reference_not_in_impl", "desktop.png" not in primary + app_js + styles and "mobile.png" not in primary + app_js + styles, "no full-page design image in implementation")
+    check("static.reference_not_in_impl", "desktop.png" not in primary + app_js + styles and "tablet.png" not in primary + app_js + styles and "mobile.png" not in primary + app_js + styles, "no full-page design image in implementation")
     check("a11y.focus_visible_css", ":focus-visible" in styles, "focus-visible")
     check("a11y.reduced_motion_css", "prefers-reduced-motion" in styles, "reduced motion")
     check("a11y.skip_link", 'class="skip-link"' in primary and "跳到主内容" in primary, "skip link")
@@ -205,11 +205,17 @@ def main() -> int:
               dialogTitle: document.querySelector('#dialogTitle')?.textContent.trim(),
               filterLabels: [...document.querySelectorAll('.filter-btn')].map(e => e.textContent.trim()),
               sectionIds: [...document.querySelectorAll('main section[id]')].map(e => e.id),
+              artistCards: document.querySelectorAll('.artist-card').length,
+              artistNames: [...document.querySelectorAll('[data-role="artist-name"]')].map(e => e.textContent.trim()),
+              artistRoles: [...document.querySelectorAll('.artist-role')].map(e => e.textContent.trim()),
+              artistMonograms: [...document.querySelectorAll('.artist-monogram')].map(e => e.textContent.trim()),
+              themeText: document.querySelector('#themeToggle')?.textContent.trim(),
+              themePressed: document.querySelector('#themeToggle')?.getAttribute('aria-pressed'),
             })""")
             check(f"text.{name}.title", doc["title"] == "字潮 ZICHAO 2027 · 城市字体艺术周", doc["title"])
             check(f"text.{name}.lang", doc["lang"] == "zh-CN", doc["lang"])
             check(f"text.{name}.hero_title", doc["h1"] == "字潮", doc["h1"])
-            check(f"text.{name}.h2s", doc["h2s"][:3] == ["日程", "预约", "字潮"] if name == "desktop" else "日程" in doc["h2s"], str(doc["h2s"]))
+            check(f"text.{name}.h2s", doc["h2s"][:4] == ["日程", "阵容", "预约", "字潮"], str(doc["h2s"]))
             check(f"text.{name}.nav", doc["nav"] == [n["label"] for n in data["nav"]], str(doc["nav"]))
             check(f"text.{name}.program_dates", doc["programDates"] == [i["date"] for i in data["program"]["items"]], str(doc["programDates"]))
             check(f"text.{name}.program_cards", doc["programCards"] == 4, str(doc["programCards"]))
@@ -219,29 +225,49 @@ def main() -> int:
             check(f"text.{name}.hero_venue", doc["heroVenue"] == data["event"]["city"], doc["heroVenue"])
             check(f"text.{name}.dialog_title", doc["dialogTitle"] == data["tickets"]["dialogTitle"], doc["dialogTitle"])
             check(f"text.{name}.filters", doc["filterLabels"] == [f["label"] for f in data["program"]["filters"]], str(doc["filterLabels"]))
-            check(f"text.{name}.sections", doc["sectionIds"] == ["hero", "program", "tickets", "about"], str(doc["sectionIds"]))
+            check(f"text.{name}.sections", doc["sectionIds"] == ["hero", "program", "artists", "tickets", "about"], str(doc["sectionIds"]))
             check(f"text.{name}.footer", doc["footer"] and data["footer"]["left"] in doc["footer"] and data["footer"]["note"] in doc["footer"], doc["footer"])
+            check(f"text.{name}.artists_count", doc["artistCards"] == 4, str(doc["artistCards"]))
+            check(f"text.{name}.artist_names", doc["artistNames"] == [a["name"] for a in data["artists"]["items"]], str(doc["artistNames"]))
+            check(f"text.{name}.artist_roles", doc["artistRoles"] == [a["role"] for a in data["artists"]["items"]], str(doc["artistRoles"]))
+            check(f"text.{name}.artist_monograms", doc["artistMonograms"] == [a["monogram"] for a in data["artists"]["items"]], str(doc["artistMonograms"]))
+            check(f"text.{name}.theme_default", doc["themePressed"] == "false" and doc["themeText"] == data["theme"]["toDark"], str(doc["themePressed"]) + " " + doc["themeText"])
 
             # key boxes
             boxes = page.evaluate("""() => {
               const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y + scrollY), Math.round(b.width), Math.round(b.height)]; };
-              return {header: r('.site-header'), hero: r('#hero'), title: r('.hero-title'), posters: r('#heroPosters'), program: r('#program'), programGrid: r('#programGrid'), tickets: r('#tickets'), about: r('#about'), footer: r('#siteFooter')};
+              return {header: r('.site-header'), hero: r('#hero'), title: r('.hero-title'), posters: r('#heroPosters'), program: r('#program'), programGrid: r('#programGrid'), artists: r('#artists'), tickets: r('#tickets'), about: r('#about'), footer: r('#siteFooter')};
             }""")
             if name == "desktop":
                 check("layout.desktop.header", boxes["header"] and 84 <= boxes["header"][3] <= 86, str(boxes["header"]))
                 check("layout.desktop.hero_title", boxes["title"] and boxes["title"][0] <= 80 and boxes["title"][2] >= 500, str(boxes["title"]))
                 check("layout.desktop.posters", boxes["posters"] and boxes["posters"][2] >= 500, str(boxes["posters"]))
                 check("layout.desktop.program", boxes["program"] and boxes["program"][3] > 600, str(boxes["program"]))
+                check("layout.desktop.artists", boxes["artists"] and boxes["artists"][3] > 400, str(boxes["artists"]))
                 check("layout.desktop.tickets", boxes["tickets"] and boxes["tickets"][3] > 400, str(boxes["tickets"]))
+            elif name == "tablet":
+                check("layout.tablet.header", boxes["header"] and 72 <= boxes["header"][3] <= 74, str(boxes["header"]))
+                check("layout.tablet.hero_title", boxes["title"] and boxes["title"][2] >= 300, str(boxes["title"]))
+                check("layout.tablet.posters", boxes["posters"] and boxes["posters"][2] >= 500, str(boxes["posters"]))
+                check("layout.tablet.program", boxes["program"] and boxes["program"][3] > 1000, str(boxes["program"]))
+                check("layout.tablet.artists", boxes["artists"] and boxes["artists"][3] > 400, str(boxes["artists"]))
+                check("layout.tablet.tickets", boxes["tickets"] and boxes["tickets"][3] > 600, str(boxes["tickets"]))
+                check("tablet.menu_button_visible", page.locator("#menuToggle").is_visible(), "menu button")
+                check("tablet.desktop_nav_hidden", not page.locator("#desktopNav").is_visible(), "desktop nav hidden")
+                check("tablet.program_two_columns", page.evaluate("() => { const c=[...document.querySelectorAll('.program-card')].filter(x=>x.offsetParent); return new Set(c.map(x=>Math.round(x.getBoundingClientRect().x))).size === 2; }"), "program cards two columns")
+                check("tablet.ticket_two_columns", page.evaluate("() => new Set([...document.querySelectorAll('.ticket-card')].map(x=>Math.round(x.getBoundingClientRect().x))).size === 2"), "ticket cards two columns")
+                check("tablet.artists_two_columns", page.evaluate("() => new Set([...document.querySelectorAll('.artist-card')].map(x=>Math.round(x.getBoundingClientRect().x))).size === 2"), "artist cards two columns")
             else:
                 check("layout.mobile.header", boxes["header"] and 68 <= boxes["header"][3] <= 70, str(boxes["header"]))
                 check("layout.mobile.hero_title", boxes["title"] and boxes["title"][2] >= 250, str(boxes["title"]))
                 check("layout.mobile.program", boxes["program"] and boxes["program"][3] > 1500, str(boxes["program"]))
+                check("layout.mobile.artists", boxes["artists"] and boxes["artists"][3] > 500, str(boxes["artists"]))
                 check("layout.mobile.tickets", boxes["tickets"] and boxes["tickets"][3] > 800, str(boxes["tickets"]))
                 check("mobile.menu_button_visible", page.locator("#menuToggle").is_visible(), "menu button")
                 check("mobile.desktop_nav_hidden", not page.locator("#desktopNav").is_visible(), "desktop nav hidden")
                 check("mobile.program_one_column", page.evaluate("() => { const c=[...document.querySelectorAll('.program-card')].filter(x=>x.offsetParent); return new Set(c.map(x=>Math.round(x.getBoundingClientRect().x))).size === 1; }"), "program cards single column")
                 check("mobile.ticket_one_column", page.evaluate("() => new Set([...document.querySelectorAll('.ticket-card')].map(x=>Math.round(x.getBoundingClientRect().x))).size === 1"), "ticket cards single column")
+                check("mobile.artists_one_column", page.evaluate("() => new Set([...document.querySelectorAll('.artist-card')].map(x=>Math.round(x.getBoundingClientRect().x))).size === 1"), "artist cards single column")
             check(f"color.{name}.paper_pixels", (lambda im: (lambda rgb, exp: np.abs(np.median(rgb.reshape(-1,3),axis=0) - np.array([0xF3,0xF0,0xE5])).max() <= 20)(np.asarray(im.crop((0, 0, 20, 20)).convert("RGB"), dtype=float), None))(Image.open(shot)), "paper background")
             ctx.close()
 
@@ -281,6 +307,32 @@ def main() -> int:
         page.keyboard.press("Escape")
         check("dialog.escape_closes", not page.evaluate("() => document.querySelector('#ticketDialog').open"), "closed")
         check("keyboard.focus_visible_defined", ":focus-visible" in styles, "css")
+
+        # expert: theme toggle
+        bg_light = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
+        page.click("#themeToggle")
+        check("theme.dark_attr", page.evaluate("() => document.documentElement.dataset.theme === 'dark'"), "dark")
+        check("theme.dark_bg", page.evaluate("() => getComputedStyle(document.body).backgroundColor") == "rgb(17, 17, 15)", "dark bg")
+        check("theme.dark_label", page.inner_text("#themeToggle").strip() == data["theme"]["toLight"] and page.get_attribute("#themeToggle", "aria-pressed") == "true", page.inner_text("#themeToggle"))
+        check("theme.dark_aria", page.get_attribute("#themeToggle", "aria-label") == data["theme"]["ariaDark"], str(page.get_attribute("#themeToggle", "aria-label")))
+        page.click("#themeToggle")
+        check("theme.light_restored", page.evaluate("() => !document.documentElement.dataset.theme") and page.evaluate("() => getComputedStyle(document.body).backgroundColor") == bg_light and page.inner_text("#themeToggle").strip() == data["theme"]["toDark"], page.inner_text("#themeToggle"))
+        check("theme.light_paper", bg_light == "rgb(243, 240, 229)", bg_light)
+
+        # expert: dialog focus trap
+        page.click("#openTicketsTop")
+        page.wait_for_timeout(80)
+        page.focus("#dialogClose")
+        page.keyboard.press("Shift+Tab")
+        trapped_back = page.evaluate("() => document.querySelector('#ticketDialog').contains(document.activeElement)")
+        check("focus.trap_back", trapped_back, "Shift+Tab stays in dialog")
+        page.keyboard.press("Tab"); page.keyboard.press("Tab")
+        for _ in range(14):
+            page.keyboard.press("Tab")
+        trapped_forward = page.evaluate("() => document.querySelector('#ticketDialog').contains(document.activeElement)")
+        check("focus.trap_forward", trapped_forward, "Tab stays in dialog")
+        page.keyboard.press("Escape")
+        check("focus.escape_closes", not page.evaluate("() => document.querySelector('#ticketDialog').open"), "closed")
         ctx.close()
 
         # mobile interaction: menu

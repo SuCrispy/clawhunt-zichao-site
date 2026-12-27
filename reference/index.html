@@ -17,6 +17,7 @@
       </a>
       <nav class="desktop-nav" id="desktopNav" aria-label="主导航"></nav>
       <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-small theme-btn" id="themeToggle" aria-pressed="false" aria-label="切换到夜间模式">夜间</button>
         <button type="button" class="btn btn-primary btn-small" id="openTicketsTop">购票</button>
         <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">菜单</button>
       </div>
@@ -65,6 +66,19 @@
         </div>
         <div class="program-grid" id="programGrid" data-role="program-grid"></div>
         <p class="program-empty" id="programEmpty" hidden>没有匹配的日程。</p>
+      </div>
+    </section>
+
+    <section class="artists" id="artists" data-role="artists" aria-labelledby="artistsTitle">
+      <div class="wrap">
+        <div class="section-head artists-head">
+          <div>
+            <p class="eyebrow" data-bind="artists.eyebrow">LINEUP / 2027</p>
+            <h2 id="artistsTitle" data-bind="artists.title">阵容</h2>
+          </div>
+          <p class="artists-note" data-bind="artists.note">四位创作者，四种与字相处的方式。</p>
+        </div>
+        <div class="artist-grid" id="artistGrid" data-role="artist-grid"></div>
       </div>
     </section>
 

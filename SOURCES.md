@@ -2,7 +2,7 @@
 
 ## 1. 设计稿与海报素材
 
-- **站点设计稿**：`input/reference/desktop.png`（1440×2956）与 `input/reference/mobile.png`（390×5629）是本包参考实现的两张锁定整页截图；它们由本题参考实现生成，作为「设计稿像素级复刻」的输入。参考实现 `reference/` 由 HTML / CSS / 原生 JS 重绘，默认页面不使用这两张整页截图；仅使用 `input/assets/posters/` 的四张海报作为内容素材。
+- **站点设计稿**：`input/reference/desktop.png`（1440×3482）、`input/reference/tablet.png`（768×4420）、`input/reference/mobile.png`（390×6953）是本包参考实现的三张锁定整页截图；它们由本题参考实现生成，作为「设计稿像素级复刻·专家」的输入。参考实现 `reference/` 由 HTML / CSS / 原生 JS 重绘，默认页面不使用这三张整页截图；仅使用 `input/assets/posters/` 的四张海报作为内容素材；阵容四位创作者均为虚构。
 - **四张海报**：`input/assets/posters/poster-main.png`、`poster-night.png`、`poster-workshop.png`、`poster-forum.png` 由本机 **MOSS-Image** 生成（ComfyUI 0.42.5；`moss_image_sft_int8_convrot` + `qwen3.5_9b_heretic_bf16` + `flux2-vae_small`；1024×1280；25 步；`er_sde` / simple；cfg 2.5；seed 20261227/20261228/20261229/20261230；prompt 见 `input/assets/posters/prompts.json`）。全部为虚构设计稿，不包含真实人物、真实品牌、真实活动或生产数据。
 - **AI 生成瑕疵**：四张海报底部少量小字可能带有生成模型瑕疵（前版包已按正确文案处理）；本官网只把海报作为视觉内容使用，页面文案/日期/日程/票务一律以 `input/content.json` 为准。
 - 网站设计稿中的「字潮 ZICHAO 2027」「西岸艺术中心」等均为虚构；不含真实客户数据。

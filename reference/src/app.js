@@ -56,6 +56,21 @@
       </article>`).join("");
   }
 
+  function renderArtists() {
+    $("#artistGrid").innerHTML = DATA.artists.items.map((a, i) => `
+      <article class="artist-card" data-artist="${esc(a.id)}" data-tone="${esc(a.tone)}">
+        <div class="artist-top">
+          <div class="artist-monogram" aria-hidden="true">${esc(a.monogram)}</div>
+          <span class="artist-index">${String(i + 1).padStart(2, "0")} / 04</span>
+        </div>
+        <div class="artist-meta">
+          <div><span class="artist-name" data-role="artist-name">${esc(a.name)}</span><span class="artist-latin">${esc(a.latin)}</span></div>
+          <span class="artist-role">${esc(a.role)}</span>
+          <p class="artist-quote">${esc(a.quote)}</p>
+        </div>
+      </article>`).join("");
+  }
+
   function renderTickets() {
     $("#ticketGrid").innerHTML = DATA.tickets.items.map((t) => `
       <article class="ticket-card" data-ticket-card="${esc(t.id)}">
@@ -139,8 +154,19 @@
   renderNav();
   renderHeroPosters();
   renderProgram();
+  renderArtists();
   renderTickets();
   applyFilter("all");
+
+  const themeToggle = $("#themeToggle");
+  function setTheme(dark) {
+    if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+    themeToggle.textContent = dark ? DATA.theme.toLight : DATA.theme.toDark;
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", dark ? DATA.theme.ariaDark : DATA.theme.ariaLight);
+  }
+  setTheme(false);
+  themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
 
   $$(".filter-btn").forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
   $$("[data-ticket]").forEach((b) => b.addEventListener("click", () => openDialog(b.dataset.ticket)));
@@ -150,6 +176,15 @@
   $("#dialogDone").addEventListener("click", closeDialog);
   form.addEventListener("submit", submitTicket);
   dialog.addEventListener("click", (e) => { if (e.target === dialog) closeDialog(); });
+  // Explicit focus trap (expert): native <dialog> usually traps, but we keep it deterministic.
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const focusables = $$('button, input, a[href], [tabindex]:not([tabindex="-1"])', dialog).filter((el) => !el.hidden && !el.disabled && el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   const menuToggle = $("#menuToggle");
   const mobileNav = $("#mobileNav");
@@ -162,7 +197,7 @@
   mobileNav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mobileNav.hidden) setMenu(false); });
 
-  window.__site = { filter: applyFilter, openDialog, closeDialog, setMenu };
+  window.__site = { filter: applyFilter, openDialog, closeDialog, setMenu, setTheme };
   window.__siteReady = false;
   const imgs = $$("img");
   const imgReady = Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => { img.addEventListener("load", res, { once: true }); img.addEventListener("error", res, { once: true }); })));

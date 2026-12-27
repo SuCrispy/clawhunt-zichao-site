@@ -43,7 +43,9 @@ def main() -> None:
         "nav": content.get("nav"),
         "hero": content.get("hero"),
         "program": content.get("program"),
+        "artists": content.get("artists"),
         "tickets": content.get("tickets"),
+        "theme": content.get("theme"),
         "footer": content.get("footer"),
         "copyNotes": content.get("copyNotes"),
     }
@@ -52,7 +54,7 @@ def main() -> None:
     ).hexdigest()
 
     design = {}
-    for name in ["desktop.png", "mobile.png"]:
+    for name in ["desktop.png", "tablet.png", "mobile.png"]:
         p = ROOT / "input" / "reference" / name
         design[name] = sha256_file(p) if p.exists() else None
     posters = {}

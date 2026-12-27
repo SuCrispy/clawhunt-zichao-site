@@ -33,35 +33,37 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="eyebrow">ClawHunt B1 Visual Coding · 参考设计复刻 · 设计稿像素级复刻（困难）</div>
+    <div class="eyebrow">ClawHunt B1 Visual Coding · 参考设计复刻 · 设计稿像素级复刻（专家）</div>
     <h1>字潮 ZICHAO 2027<small>城市字体艺术周 · 官网首页「设计稿 → 代码」题包</small></h1>
     <p class="lead">
-      一单一道题：桌面 1440 / 移动 390 两张锁定设计稿是输入素材，零依赖 HTML/CSS/原生 JS 的官网首页是参考成品；
-      配齐 R1→R2 原始需求、设计规范、可判定 rubric、96 项自动检查证据与 AI 训练/评测/改写授权。
+      一单一道题：桌面 1440 / 平板 768 / 移动 390 三张锁定设计稿是输入素材，零依赖 HTML/CSS/原生 JS 的官网首页是参考成品；
+      配齐 R1→R2 原始需求、设计规范、阵容 / 主题切换 / 对话框焦点陷阱、可判定 rubric、157 项自动检查证据与 AI 训练/评测/改写授权。
       所有品牌、活动、人物、票务与数据均为虚构。
     </p>
 
     <div class="actions">
       <a class="btn primary" href="reference/index.html">打开参考实现（实时预览）</a>
       <a class="btn" href="input/reference/desktop.png">桌面设计稿</a>
+      <a class="btn" href="input/reference/tablet.png">平板设计稿</a>
       <a class="btn" href="input/reference/mobile.png">移动设计稿</a>
       <a class="btn" href="https://github.com/SuCrispy/clawhunt-zichao-site">GitHub 仓库</a>
     </div>
 
     <div class="card">
       <h2>设计稿 / 参考实现</h2>
-      <img class="shot" src="evidence/contact-sheet.png" alt="桌面与移动整页设计稿并排">
-      <p class="meta">1440×2956 / 390×5629 · 参考实现截图（evidence/screenshots/）</p>
+      <img class="shot" src="evidence/contact-sheet.png" alt="桌面、平板与移动整页设计稿并排">
+      <p class="meta">1440×3482 / 768×4420 / 390×6953 · 参考实现截图（evidence/screenshots/）</p>
     </div>
 
     <div class="card">
       <h2>题包入口</h2>
       <div class="grid">
-        <a class="tile" href="reference/index.html"><b>参考实现</b><span>首屏 · 日程筛选 · 预约弹窗 · 移动菜单</span></a>
-        <a class="tile" href="evidence/checks.txt"><b>自动检查</b><span>evidence/checks.txt · 96/96 通过</span></a>
+        <a class="tile" href="reference/index.html"><b>参考实现</b><span>三视口 · 日程筛选 · 阵容 · 主题 · 预约弹窗 · 移动菜单</span></a>
+        <a class="tile" href="evidence/checks.txt"><b>自动检查</b><span>evidence/checks.txt · 157/157 通过</span></a>
         <a class="tile" href="evidence/metrics.json"><b>量化指标</b><span>MAE / SSIM / 网格误差 / 截图尺寸</span></a>
-        <a class="tile" href="input/reference/desktop.png"><b>桌面设计稿</b><span>1440 × 2956 整页</span></a>
-        <a class="tile" href="input/reference/mobile.png"><b>移动设计稿</b><span>390 × 5629 整页</span></a>
+        <a class="tile" href="input/reference/desktop.png"><b>桌面设计稿</b><span>1440 × 3482 整页</span></a>
+        <a class="tile" href="input/reference/tablet.png"><b>平板设计稿</b><span>768 × 4420 整页</span></a>
+        <a class="tile" href="input/reference/mobile.png"><b>移动设计稿</b><span>390 × 6953 整页</span></a>
         <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/TASK.md"><b>原始需求</b><span>R1 首屏 → R2 整页/移动/交互</span></a>
         <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/rubric.md"><b>验收 rubric</b><span>V/F/Q/S · 逐项是/否 + 测试名</span></a>
         <a class="tile" href="https://github.com/SuCrispy/clawhunt-zichao-site/blob/main/SOURCES.md"><b>来源与授权</b><span>MOSS / 字体 / 代码 / 训练评测改写</span></a>
@@ -73,8 +75,8 @@
     <div class="card">
       <h2>实测</h2>
       <p class="meta">
-        桌面/移动整页截图与设计稿：MAE 0.0 / SSIM 1.0 / 16×20 网格 MAE 0.0；自动检查 96/96 通过；
-        日程筛选、预约弹窗、移动菜单均有交互测试。详见 <a href="evidence/checks.txt">checks.txt</a> 与 <a href="evidence/metrics.json">metrics.json</a>。
+        桌面/平板/移动整页截图与设计稿：MAE 0.0 / SSIM 1.0 / 16×20 网格 MAE 0.0；自动检查 157/157 通过；
+        日程筛选、预约弹窗（含焦点陷阱）、移动菜单、主题切换均有交互测试。详见 <a href="evidence/checks.txt">checks.txt</a> 与 <a href="evidence/metrics.json">metrics.json</a>。
       </p>
     </div>
 

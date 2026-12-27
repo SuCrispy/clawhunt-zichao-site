@@ -2,13 +2,17 @@
 window.ZICHAO_SITE_CONTENT = {
   "schema": "zichao-site-2027/v1",
   "task": {
-    "title": "字潮 ZICHAO 2027 城市字体艺术周 · 官网首页（设计稿像素级复刻）",
+    "title": "字潮 ZICHAO 2027 城市字体艺术周 · 官网首页（设计稿像素级复刻·专家）",
     "scene": "设计稿像素级复刻",
-    "series": "官网首页 / 日程 / 票务",
+    "series": "官网首页 / 阵容 / 日程 / 票务",
     "breakpoints": {
       "desktop": {
         "width": 1440,
         "minHeight": 900
+      },
+      "tablet": {
+        "width": 768,
+        "minHeight": 1024
       },
       "mobile": {
         "width": 390,
@@ -37,6 +41,10 @@ window.ZICHAO_SITE_CONTENT = {
       "href": "#program"
     },
     {
+      "label": "阵容",
+      "href": "#artists"
+    },
+    {
       "label": "票务",
       "href": "#tickets"
     },
@@ -45,6 +53,12 @@ window.ZICHAO_SITE_CONTENT = {
       "href": "#about"
     }
   ],
+  "theme": {
+    "toLight": "日间",
+    "toDark": "夜间",
+    "ariaLight": "切换到夜间模式",
+    "ariaDark": "切换到日间模式"
+  },
   "hero": {
     "eyebrow": "城市字体艺术周 · 2027",
     "title": "字潮",
@@ -119,6 +133,49 @@ window.ZICHAO_SITE_CONTENT = {
       }
     ]
   },
+  "artists": {
+    "eyebrow": "LINEUP / 2027",
+    "title": "阵容",
+    "note": "四位创作者，四种与字相处的方式。",
+    "items": [
+      {
+        "id": "lin",
+        "name": "林墨",
+        "latin": "LIN MO",
+        "role": "主视觉 / 字体设计",
+        "quote": "把一座城的笔画，放回街道。",
+        "monogram": "墨",
+        "tone": "red"
+      },
+      {
+        "id": "zhou",
+        "name": "周野",
+        "latin": "ZHOU YE",
+        "role": "夜场 / 视觉导演",
+        "quote": "字形在夜里，会发出声音。",
+        "monogram": "野",
+        "tone": "green"
+      },
+      {
+        "id": "xu",
+        "name": "许澜",
+        "latin": "XU LAN",
+        "role": "工作坊 / 字体工程",
+        "quote": "一毫米的间距，也是一种态度。",
+        "monogram": "澜",
+        "tone": "amber"
+      },
+      {
+        "id": "shen",
+        "name": "沈既白",
+        "latin": "SHEN JIBAI",
+        "role": "论坛 / 城市研究",
+        "quote": "招牌退场之后，城市还在说话。",
+        "monogram": "白",
+        "tone": "ink"
+      }
+    ]
+  },
   "tickets": {
     "eyebrow": "RESERVE / 2027",
     "title": "预约",
@@ -160,8 +217,9 @@ window.ZICHAO_SITE_CONTENT = {
     "note": "所有品牌、活动、人物与数据均为虚构。"
   },
   "copyNotes": [
-    "官网首页为设计稿像素级复刻：输入参考稿是桌面 1440 宽度与移动 390 宽度的整页截图；参考成品是零依赖 HTML/CSS/JS。",
+    "专家版官网首页为设计稿像素级复刻：输入参考稿是桌面 1440、平板 768、移动 390 三个宽度的整页截图；参考成品是零依赖 HTML/CSS/JS。",
+    "专家版在困难版基础上新增：平板 768 布局、阵容（4 位虚构创作者）、夜间/日间主题切换、预约对话框焦点陷阱；4 张海报/4 个主题均有对应区块。",
     "四张海报素材来自本机 MOSS-Image 的虚构设计稿；字体为 Noto Serif SC / Noto Sans SC（OFL 1.1）。",
-    "页面中的日期、地点、票务与文案以本文件为唯一来源；AI 生成海报底部小字不复制。"
+    "页面中的日期、地点、阵容、票务与文案以本文件为唯一来源；AI 生成海报底部小字不复制。"
   ]
 };

@@ -4,10 +4,11 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `content.json` | 唯一数据源：活动信息、导航、首屏、日程、票务、弹窗、页脚文案。 |
-| `design-brief.md` | 版式、颜色、字号、断点、交互、可访问性与像素验收规范（R2 锁定）。 |
-| `reference/desktop.png` | 桌面 1440 宽整页设计稿（1440 × 2956，锁定）。 |
-| `reference/mobile.png` | 移动 390 宽整页设计稿（390 × 5629，锁定）。 |
+| `content.json` | 唯一数据源：活动信息、导航、首屏、日程、**阵容**、票务、**主题**、弹窗、页脚文案。 |
+| `design-brief.md` | 版式、颜色、字号、断点、阵容、主题、焦点陷阱、可访问性与像素验收规范（R2 专家版锁定）。 |
+| `reference/desktop.png` | 桌面 1440 宽整页设计稿（1440 × 3482，锁定）。 |
+| `reference/tablet.png` | 平板 768 宽整页设计稿（768 × 4420，锁定）。 |
+| `reference/mobile.png` | 移动 390 宽整页设计稿（390 × 6953，锁定）。 |
 | `assets/posters/poster-main.png` | 主视觉海报，MOSS-Image 生成，1024 × 1280。 |
 | `assets/posters/poster-night.png` | 夜场海报。 |
 | `assets/posters/poster-workshop.png` | 工作坊海报。 |
@@ -16,11 +17,13 @@
 
 ## content.json 字段
 
-- `task`：标题、场景、视口信息（桌面 1440×900；移动 390×844）。
+- `task`：标题、场景、视口信息（桌面 1440×900；平板 768×1024；移动 390×844）。
 - `event`：活动名、英文名、年份、副标题、tagline、城市、场地、英文场地、日期。
 - `nav[]`：顶部/移动导航项（label/href）。
 - `hero`：eyebrow、标题、副标题、日期、地点、主/次按钮、note。
 - `program`：eyebrow、标题、`filters[]`、`items[]`（id/kind/label/date/venue/poster/blurb）。
+- `artists`：eyebrow、标题、说明、`items[]`（id/name/latin/role/quote/monogram/tone）——4 位虚构创作者。
+- `theme`：`toLight/toDark/ariaLight/ariaDark` 主题按钮文案。
 - `tickets`：eyebrow、标题、说明、`items[]`（id/name/price/note）、弹窗标题、确认按钮、成功前缀。
 - `footer`：左/中/右/说明。
 - `copyNotes`：设计与素材说明。

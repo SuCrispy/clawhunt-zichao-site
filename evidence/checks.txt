@@ -1,7 +1,8 @@
 PASS	static.required_files	missing=[]
 PASS	static.content_json_sync	reference/src/content.js matches input/content.json
-PASS	static.reference_desktop	(1440, 2956)
-PASS	static.reference_mobile	(390, 5629)
+PASS	static.reference_desktop	(1440, 3482)
+PASS	static.reference_tablet	(768, 4420)
+PASS	static.reference_mobile	(390, 6953)
 PASS	static.reference_not_in_impl	no full-page design image in implementation
 PASS	a11y.focus_visible_css	focus-visible
 PASS	a11y.reduced_motion_css	reduced motion
@@ -9,17 +10,17 @@ PASS	a11y.skip_link	skip link
 PASS	a11y.dialog_semantics	dialog + label
 PASS	a11y.form_roles	alert + status
 PASS	sources.prompts	poster prompts.json
-PASS	render.desktop.viewport	(1440, 2956)
-PASS	render.desktop.matches_reference_height	actual=(1440, 2956) ref=(1440, 2956)
-PASS	render.desktop.no_horizontal_overflow	{'w': 1440, 'h': 2956, 'iw': 1440, 'ih': 900}
+PASS	render.desktop.viewport	(1440, 3482)
+PASS	render.desktop.matches_reference_height	actual=(1440, 3482) ref=(1440, 3482)
+PASS	render.desktop.no_horizontal_overflow	{'w': 1440, 'h': 3482, 'iw': 1440, 'ih': 900}
 PASS	metric.desktop.mae	0.000 <= 3
 PASS	metric.desktop.ssim	1.00000 >= 0.985
 PASS	metric.desktop.grid_mae	0.000 <= 3
 PASS	text.desktop.title	字潮 ZICHAO 2027 · 城市字体艺术周
 PASS	text.desktop.lang	zh-CN
 PASS	text.desktop.hero_title	字潮
-PASS	text.desktop.h2s	['日程', '预约', '字潮', '预约 · 字潮 2027']
-PASS	text.desktop.nav	['主视觉', '日程', '票务', '关于']
+PASS	text.desktop.h2s	['日程', '阵容', '预约', '字潮', '预约 · 字潮 2027']
+PASS	text.desktop.nav	['主视觉', '日程', '阵容', '票务', '关于']
 PASS	text.desktop.program_dates	['2027.03.12—03.21', '2027.03.19 19:30', '2027.03.15—03.18', '2027.03.20 14:00']
 PASS	text.desktop.program_cards	4
 PASS	text.desktop.poster_cards	4
@@ -28,25 +29,69 @@ PASS	text.desktop.hero_dates	2027.03.12—03.21
 PASS	text.desktop.hero_venue	上海
 PASS	text.desktop.dialog_title	预约 · 字潮 2027
 PASS	text.desktop.filters	['全部', '主视觉', '夜场', '工作坊', '论坛']
-PASS	text.desktop.sections	['hero', 'program', 'tickets', 'about']
+PASS	text.desktop.sections	['hero', 'program', 'artists', 'tickets', 'about']
 PASS	text.desktop.footer	字字潮 ZICHAO 2027所有品牌、活动、人物与数据均为虚构。 城市字体艺术周 · 上海·西岸艺术中心 虚构活动 · 仅作设计参考
+PASS	text.desktop.artists_count	4
+PASS	text.desktop.artist_names	['林墨', '周野', '许澜', '沈既白']
+PASS	text.desktop.artist_roles	['主视觉 / 字体设计', '夜场 / 视觉导演', '工作坊 / 字体工程', '论坛 / 城市研究']
+PASS	text.desktop.artist_monograms	['墨', '野', '澜', '白']
+PASS	text.desktop.theme_default	false 夜间
 PASS	layout.desktop.header	[0, 0, 1440, 85]
 PASS	layout.desktop.hero_title	[70, 162, 673, 261]
 PASS	layout.desktop.posters	[783, 119, 577, 830]
 PASS	layout.desktop.program	[0, 1038, 1440, 849]
-PASS	layout.desktop.tickets	[0, 1887, 1440, 544]
+PASS	layout.desktop.artists	[0, 1887, 1440, 526]
+PASS	layout.desktop.tickets	[0, 2413, 1440, 544]
 PASS	color.desktop.paper_pixels	paper background
-PASS	render.mobile.viewport	(390, 5629)
-PASS	render.mobile.matches_reference_height	actual=(390, 5629) ref=(390, 5629)
-PASS	render.mobile.no_horizontal_overflow	{'w': 390, 'h': 5629, 'iw': 390, 'ih': 844}
+PASS	render.tablet.viewport	(768, 4420)
+PASS	render.tablet.matches_reference_height	actual=(768, 4420) ref=(768, 4420)
+PASS	render.tablet.no_horizontal_overflow	{'w': 768, 'h': 4420, 'iw': 768, 'ih': 1024}
+PASS	metric.tablet.mae	0.000 <= 3
+PASS	metric.tablet.ssim	1.00000 >= 0.985
+PASS	metric.tablet.grid_mae	0.000 <= 3
+PASS	text.tablet.title	字潮 ZICHAO 2027 · 城市字体艺术周
+PASS	text.tablet.lang	zh-CN
+PASS	text.tablet.hero_title	字潮
+PASS	text.tablet.h2s	['日程', '阵容', '预约', '字潮', '预约 · 字潮 2027']
+PASS	text.tablet.nav	['主视觉', '日程', '阵容', '票务', '关于']
+PASS	text.tablet.program_dates	['2027.03.12—03.21', '2027.03.19 19:30', '2027.03.15—03.18', '2027.03.20 14:00']
+PASS	text.tablet.program_cards	4
+PASS	text.tablet.poster_cards	4
+PASS	text.tablet.tickets	['三日通票 ¥120 3.12—3.21 全周期 选择 三日通票', '夜场票 ¥60 3.19 19:30 选择 夜场票', '工作坊单日 ¥80 3.15—3.18 任选一日 选择 工作坊单日', '论坛票 ¥50 3.20 14:00 选择 论坛票']
+PASS	text.tablet.hero_dates	2027.03.12—03.21
+PASS	text.tablet.hero_venue	上海
+PASS	text.tablet.dialog_title	预约 · 字潮 2027
+PASS	text.tablet.filters	['全部', '主视觉', '夜场', '工作坊', '论坛']
+PASS	text.tablet.sections	['hero', 'program', 'artists', 'tickets', 'about']
+PASS	text.tablet.footer	字字潮 ZICHAO 2027所有品牌、活动、人物与数据均为虚构。 城市字体艺术周 · 上海·西岸艺术中心 虚构活动 · 仅作设计参考
+PASS	text.tablet.artists_count	4
+PASS	text.tablet.artist_names	['林墨', '周野', '许澜', '沈既白']
+PASS	text.tablet.artist_roles	['主视觉 / 字体设计', '夜场 / 视觉导演', '工作坊 / 字体工程', '论坛 / 城市研究']
+PASS	text.tablet.artist_monograms	['墨', '野', '澜', '白']
+PASS	text.tablet.theme_default	false 夜间
+PASS	layout.tablet.header	[0, 0, 768, 73]
+PASS	layout.tablet.hero_title	[25, 142, 711, 180]
+PASS	layout.tablet.posters	[32, 637, 704, 241]
+PASS	layout.tablet.program	[0, 952, 768, 1475]
+PASS	layout.tablet.artists	[0, 2428, 768, 788]
+PASS	layout.tablet.tickets	[0, 3216, 768, 709]
+PASS	tablet.menu_button_visible	menu button
+PASS	tablet.desktop_nav_hidden	desktop nav hidden
+PASS	tablet.program_two_columns	program cards two columns
+PASS	tablet.ticket_two_columns	ticket cards two columns
+PASS	tablet.artists_two_columns	artist cards two columns
+PASS	color.tablet.paper_pixels	paper background
+PASS	render.mobile.viewport	(390, 6953)
+PASS	render.mobile.matches_reference_height	actual=(390, 6953) ref=(390, 6953)
+PASS	render.mobile.no_horizontal_overflow	{'w': 390, 'h': 6953, 'iw': 390, 'ih': 844}
 PASS	metric.mobile.mae	0.000 <= 3
 PASS	metric.mobile.ssim	1.00000 >= 0.985
 PASS	metric.mobile.grid_mae	0.000 <= 3
 PASS	text.mobile.title	字潮 ZICHAO 2027 · 城市字体艺术周
 PASS	text.mobile.lang	zh-CN
 PASS	text.mobile.hero_title	字潮
-PASS	text.mobile.h2s	['日程', '预约', '字潮', '预约 · 字潮 2027']
-PASS	text.mobile.nav	['主视觉', '日程', '票务', '关于']
+PASS	text.mobile.h2s	['日程', '阵容', '预约', '字潮', '预约 · 字潮 2027']
+PASS	text.mobile.nav	['主视觉', '日程', '阵容', '票务', '关于']
 PASS	text.mobile.program_dates	['2027.03.12—03.21', '2027.03.19 19:30', '2027.03.15—03.18', '2027.03.20 14:00']
 PASS	text.mobile.program_cards	4
 PASS	text.mobile.poster_cards	4
@@ -55,16 +100,23 @@ PASS	text.mobile.hero_dates	2027.03.12—03.21
 PASS	text.mobile.hero_venue	上海
 PASS	text.mobile.dialog_title	预约 · 字潮 2027
 PASS	text.mobile.filters	['全部', '主视觉', '夜场', '工作坊', '论坛']
-PASS	text.mobile.sections	['hero', 'program', 'tickets', 'about']
+PASS	text.mobile.sections	['hero', 'program', 'artists', 'tickets', 'about']
 PASS	text.mobile.footer	字字潮 ZICHAO 2027所有品牌、活动、人物与数据均为虚构。 城市字体艺术周 · 上海·西岸艺术中心 虚构活动 · 仅作设计参考
+PASS	text.mobile.artists_count	4
+PASS	text.mobile.artist_names	['林墨', '周野', '许澜', '沈既白']
+PASS	text.mobile.artist_roles	['主视觉 / 字体设计', '夜场 / 视觉导演', '工作坊 / 字体工程', '论坛 / 城市研究']
+PASS	text.mobile.artist_monograms	['墨', '野', '澜', '白']
+PASS	text.mobile.theme_default	false 夜间
 PASS	layout.mobile.header	[0, 0, 390, 69]
 PASS	layout.mobile.hero_title	[14, 132, 356, 144]
 PASS	layout.mobile.program	[0, 1167, 390, 2661]
-PASS	layout.mobile.tickets	[0, 3828, 390, 1088]
+PASS	layout.mobile.artists	[0, 3828, 390, 1325]
+PASS	layout.mobile.tickets	[0, 5153, 390, 1088]
 PASS	mobile.menu_button_visible	menu button
 PASS	mobile.desktop_nav_hidden	desktop nav hidden
 PASS	mobile.program_one_column	program cards single column
 PASS	mobile.ticket_one_column	ticket cards single column
+PASS	mobile.artists_one_column	artist cards single column
 PASS	color.mobile.paper_pixels	paper background
 PASS	filter.night_visible	1 visible
 PASS	filter.night_pressed	aria-pressed
@@ -84,6 +136,15 @@ PASS	dialog.done_closes	closed
 PASS	dialog.hero_opens	open
 PASS	dialog.escape_closes	closed
 PASS	keyboard.focus_visible_defined	css
+PASS	theme.dark_attr	dark
+PASS	theme.dark_bg	dark bg
+PASS	theme.dark_label	日间
+PASS	theme.dark_aria	切换到日间模式
+PASS	theme.light_restored	夜间
+PASS	theme.light_paper	rgb(243, 240, 229)
+PASS	focus.trap_back	Shift+Tab stays in dialog
+PASS	focus.trap_forward	Tab stays in dialog
+PASS	focus.escape_closes	closed
 PASS	mobile.menu_initially_closed	hidden
 PASS	mobile.menu_opens	open
 PASS	mobile.menu_closes_on_link	closed
@@ -93,4 +154,4 @@ PASS	network.no_external_requests	[]
 PASS	sources.training_eval_modify	SOURCES.md
 PASS	license.file	LICENSE exists
 PASS	rubric.sections	rubric V/F/Q/S
-PASS	identify.fingerprint	7f1e19366910a2ab…
+PASS	identify.fingerprint	d7908ec282d22529…
